@@ -1,0 +1,1379 @@
+
+/* ========================================
+   DRIVEPROJECT - CARPLAY THEME
+   VERSION 0.4
+======================================== */
+
+:root {
+    --background: #08090b;
+    --card: #1c1c1e;
+    --sidebar: #151517;
+    --text: #ffffff;
+    --secondary: #98989d;
+    --blue: #0a84ff;
+    --green: #30d158;
+    --radius: 20px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    background: #08090b;
+}
+
+.carplay {
+    gap: 10px;
+    padding: 10px;
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+
+/* ========================================
+   SOL MENU
+======================================== */
+
+.sidebar {
+    background: linear-gradient(
+        180deg,
+        #252527,
+        #151517
+    );
+
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+#clock {
+    font-weight: 700;
+    letter-spacing: -0.6px;
+}
+
+.app-button {
+    border-radius: 17px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+.maps {
+    background: linear-gradient(
+        145deg,
+        #59b5ff,
+        #007aff
+    );
+}
+
+.spotify {
+    background: #1ed760;
+}
+
+.phone {
+    background: linear-gradient(
+        145deg,
+        #62ee78,
+        #28b84c
+    );
+}
+
+.menu-button {
+    opacity: 0.9;
+}
+
+
+/* ========================================
+   HARITA
+======================================== */
+
+.map-card {
+    background: #1c1c1e;
+    padding: 6px;
+    gap: 8px;
+    overflow: hidden;
+}
+
+#map {
+    border-radius: 16px;
+}
+
+.leaflet-tile-pane {
+    filter: invert(100%)
+            hue-rotate(180deg)
+            brightness(90%)
+            contrast(90%)
+            saturate(75%);
+}
+
+.map-actions {
+    padding: 0 5px;
+}
+
+#locate-button {
+    background: #303033;
+    border-radius: 12px;
+}
+
+.navigation-button {
+    background: #0a84ff;
+    border-radius: 14px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   SPOTIFY PANELI
+======================================== */
+
+.music-card {
+    background: linear-gradient(
+        145deg,
+        #29292d,
+        #171719
+    );
+
+    border: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+}
+
+.card-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #1ed760;
+}
+
+#album-cover {
+    width: clamp(70px, 14vh, 160px);
+    height: clamp(70px, 14vh, 160px);
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+#track-name {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+#artist-name {
+    color: #a5a5aa;
+}
+
+.progress-track {
+    background: rgba(255,255,255,0.18);
+    height: 5px;
+}
+
+#progress-fill {
+    background: white;
+}
+
+.music-controls {
+    gap: 20px;
+}
+
+.music-controls button {
+    font-size: 27px;
+}
+
+#play-pause {
+    background: white;
+    color: black;
+    width: 58px;
+    height: 58px;
+}
+
+#spotify-login[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   HIZ GOSTERGESI
+======================================== */
+
+.speed-card {
+    background: linear-gradient(
+        145deg,
+        #252527,
+        #19191b
+    );
+
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.speed-card span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.speed-card h1 {
+    font-size: 58px;
+    font-weight: 700;
+    letter-spacing: -3px;
+    font-variant-numeric: tabular-nums;
+}
+
+.speed-card p {
+    font-size: 13px;
+}
+
+
+/* ========================================
+   UYGULAMA MENUSU
+======================================== */
+
+.app-grid {
+    gap: 30px;
+}
+
+.app-grid span {
+    width: 90px;
+    height: 90px;
+    border-radius: 22px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+.app-grid button:nth-child(1) span {
+    background: #0a84ff;
+}
+
+.app-grid button:nth-child(2) span {
+    background: #1ed760;
+}
+
+.app-grid button:nth-child(3) span {
+    background: #30d158;
+}
+
+.app-grid button:nth-child(4) span {
+    background: #636366;
+}
+
+.app-grid button {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+/* ========================================
+   ANIMASYONLAR
+======================================== */
+
+button, a {
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease;
+}
+
+button:active:not(:disabled),
+.navigation-button:active {
+    transform: scale(0.95);
+}
+
+.screen.active {
+    animation: screenAppear 0.2s ease;
+}
+
+@keyframes screenAppear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ========================================
+   IPHONE YATAY EKRAN OPTIMIZASYONU
+======================================== */
+
+@media (orientation: landscape)
+       and (max-height: 450px) {
+
+    .carplay {
+        gap: 6px;
+    }
+
+    .sidebar {
+        width: 65px;
+        padding: 6px;
+    }
+
+    #clock {
+        font-size: 17px;
+    }
+
+    .app-button {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+    }
+
+    .music-card {
+        padding: 8px;
+        gap: 4px;
+        min-height: 0;
+    }
+
+    #album-cover {
+        width: 50px;
+        height: 50px;
+        border-radius: 8px;
+    }
+
+    #track-name {
+        font-size: 15px;
+    }
+
+    #artist-name {
+        font-size: 11px;
+    }
+
+    #spotify-status {
+        font-size: 10px;
+    }
+
+    .music-controls {
+        gap: 10px;
+    }
+
+    #play-pause {
+        width: 44px;
+        height: 44px;
+    }
+
+    .speed-card h1 {
+        font-size: 32px;
+    }
+
+    .speed-card {
+        padding: 6px;
+    }
+
+    .right-panel {
+        gap: 6px;
+    }
+
+    .app-grid {
+        gap: 12px;
+    }
+
+    .app-grid span {
+        width: 65px;
+        height: 65px;
+        font-size: 32px;
+        border-radius: 16px;
+    }
+}
+
+
+/* ========================================
+   DIKEY EKRAN OPTIMIZASYONU
+======================================== */
+
+@media (orientation: portrait) {
+
+    .right-panel {
+        flex-direction: row;
+    }
+
+    #album-cover {
+        width: 55px;
+        height: 55px;
+    }
+
+    #track-name {
+        font-size: 15px;
+    }
+
+    .music-controls {
+        gap: 3px;
+    }
+
+    #play-pause {
+        width: 44px;
+        height: 44px;
+    }
+
+    .speed-card h1 {
+        font-size: 36px;
+    }
+}
+
+/* ========================================
+   PROFESYONEL SVG IKONLARI
+======================================== */
+
+.app-button {
+    display: grid;
+    place-items: center;
+    color: white;
+}
+
+.app-button svg {
+    width: 34px;
+    height: 34px;
+}
+
+.menu-button {
+    display: grid;
+    place-items: center;
+    color: white;
+}
+
+.menu-button svg {
+    width: 27px;
+    height: 27px;
+}
+
+.app-grid span {
+    color: white;
+}
+
+.app-grid span svg {
+    width: 52%;
+    height: 52%;
+}
+
+@media (orientation: landscape)
+       and (max-height: 450px) {
+
+    .app-button svg {
+        width: 27px;
+        height: 27px;
+    }
+
+    .menu-button svg {
+        width: 23px;
+        height: 23px;
+    }
+}
+
+@media (orientation: portrait) {
+
+    .app-button svg {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* ========================================
+   NAVIGASYON SISTEMI
+======================================== */
+
+.navigation-search {
+    display: flex;
+    gap: 8px;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+#destination-input {
+    flex: 1;
+    min-width: 0;
+    background: #303033;
+    color: white;
+    border: 1px solid #454548;
+    outline: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 16px;
+}
+
+#destination-input::placeholder {
+    color: #a1a1aa;
+}
+
+#destination-input:focus {
+    border-color: #0a84ff;
+}
+
+#search-destination {
+    background: #0a84ff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    min-height: 44px;
+}
+
+#search-results {
+    position: absolute;
+    top: 65px;
+    left: 10px;
+    right: 10px;
+    z-index: 1000;
+    background: #252527;
+    border: 1px solid #454548;
+    border-radius: 14px;
+    padding: 6px;
+    max-height: 65%;
+    overflow-y: auto;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+#search-results[hidden],
+#route-info[hidden] {
+    display: none !important;
+}
+
+.search-result {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    background: transparent;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #454548;
+}
+
+.search-result:last-child {
+    border-bottom: none;
+}
+
+.search-result:hover {
+    background: #38383b;
+}
+
+#route-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 8px;
+    background: #252527;
+    padding: 10px;
+    border-radius: 14px;
+    flex-shrink: 0;
+}
+
+.route-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.route-stat strong {
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+.route-stat:first-child strong {
+    color: #30d158;
+}
+
+.route-stat span {
+    font-size: 11px;
+    color: #a1a1aa;
+}
+
+#cancel-route {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #ff453a;
+    color: white;
+    font-size: 20px;
+}
+
+@media (orientation: landscape)
+       and (max-height: 450px) {
+
+    .navigation-search {
+        padding: 0;
+    }
+
+    #destination-input {
+        padding: 8px 10px;
+    }
+
+    #search-destination {
+        padding: 8px 15px;
+    }
+
+    #route-info {
+        padding: 5px;
+    }
+
+    .route-stat strong {
+        font-size: 17px;
+    }
+
+    #map {
+        min-height: 80px;
+    }
+}
+
+/* ========================================
+   ADRES ARAMA SONUCLARI
+======================================== */
+
+#search-results {
+    background: #242426;
+    border: 1px solid #424245;
+    border-radius: 16px;
+    padding: 6px;
+    color: white;
+}
+
+.search-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 10px;
+    min-height: 65px;
+    border-radius: 8px;
+}
+
+.result-pin {
+    color: #0a84ff;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.result-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+}
+
+.result-details strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+}
+
+.result-details small {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #a1a1aa;
+}
+
+.result-arrow {
+    color: #0a84ff;
+    font-size: 28px;
+}
+
+.search-attribution {
+    display: block;
+    padding: 8px;
+    color: #a1a1aa;
+    font-size: 10px;
+    text-align: center;
+}
+
+.search-result:active {
+    background: #3a3a3c;
+}
+
+@media (orientation: landscape)
+       and (max-height: 450px) {
+
+    #search-results {
+        max-height: 75%;
+        top: 55px;
+    }
+
+    .search-result {
+        padding: 8px;
+        min-height: 55px;
+    }
+
+    .result-details strong {
+        font-size: 14px;
+    }
+
+    .result-details small {
+        font-size: 11px;
+    }
+}
+
+/* ========================================
+   CANLI NAVIGASYON PANELI
+======================================== */
+
+#guidance-panel {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 16px;
+    padding: 15px;
+    background: linear-gradient(
+        135deg,
+        #176347,
+        #123e30
+    );
+    border-radius: 16px;
+    color: white;
+}
+
+#guidance-panel[hidden] {
+    display: none !important;
+}
+
+#maneuver-icon {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    font-size: 48px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.guidance-details {
+    flex: 1;
+    min-width: 0;
+}
+
+#maneuver-distance {
+    display: block;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+#maneuver-instruction {
+    font-size: 18px;
+    margin-top: 3px;
+}
+
+#maneuver-street {
+    font-size: 13px;
+    color: #c0dfd0;
+    margin-top: 3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#guidance-panel.warning {
+    background: #65451c;
+}
+
+/* IPHONE YATAY EKRAN */
+
+@media (orientation: landscape)
+       and (max-height: 450px) {
+
+    #guidance-panel {
+        gap: 10px;
+        padding: 8px 12px;
+        border-radius: 12px;
+    }
+
+    #maneuver-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 34px;
+    }
+
+    #maneuver-distance {
+        font-size: 20px;
+    }
+
+    #maneuver-instruction {
+        font-size: 14px;
+    }
+
+    #maneuver-street {
+        font-size: 11px;
+    }
+
+    .map-card:has(#guidance-panel:not([hidden]))
+    .navigation-search,
+
+    .map-card:has(#guidance-panel:not([hidden]))
+    .navigation-button {
+        display: none;
+    }
+
+}
+
+/* ========================================
+   FAVORILER VE HIZLI ERISIM
+======================================== */
+
+.favorites-container {
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    background: #151517;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.favorites-container h1 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.favorite-card {
+    background: #252527;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    min-width: 0;
+    color: white;
+}
+
+.favorite-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    font-weight: 700;
+    color: white;
+}
+
+.home-icon {
+    background: #0a84ff;
+}
+
+.work-icon {
+    background: #ff9f0a;
+}
+
+.fuel-icon {
+    background: #30d158;
+}
+
+.parking-icon {
+    background: #bf5af2;
+}
+
+.food-icon {
+    background: #ff453a;
+}
+
+.market-icon {
+    background: #64d2ff;
+}
+
+.favorite-card h3 {
+    font-size: 17px;
+}
+
+.favorite-card p {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.favorite-card button {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px;
+    background: #0a84ff;
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.favorite-card .edit-favorite {
+    background: #38383b;
+    color: #d1d1d6;
+    font-size: 12px;
+}
+
+.app-grid button[data-screen="favorites"] span {
+    background: #ff9f0a;
+}
+
+/* YATAY IPHONE EKRANI */
+
+@media (orientation: landscape)
+       and (max-height: 450px) {
+
+    .favorites-container {
+        padding: 12px;
+    }
+
+    .favorites-container h1 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .favorites-grid {
+        gap: 8px;
+    }
+
+    .favorite-card {
+        padding: 10px;
+        gap: 6px;
+    }
+
+    .favorite-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 22px;
+        border-radius: 10px;
+    }
+
+    .favorite-card h3 {
+        font-size: 14px;
+    }
+
+}
+
+/* DIKEY EKRAN */
+
+@media (orientation: portrait) {
+
+    .favorites-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* ========================================
+   AYARLAR MENUSU
+======================================== */
+
+.settings-container {
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    background: var(--sidebar);
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.settings-container h1 {
+    font-size: 28px;
+    margin-bottom: 24px;
+}
+
+.settings-title {
+    color: var(--secondary);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin: 20px 0 12px;
+}
+
+.theme-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.theme-option {
+    background: var(--card);
+    border: 2px solid transparent;
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    min-width: 0;
+}
+
+.theme-option.selected {
+    border-color: #0a84ff;
+}
+
+.theme-option small {
+    color: var(--secondary);
+    font-size: 11px;
+}
+
+.theme-preview {
+    width: 100%;
+    height: 85px;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    gap: 6px;
+    border: 1px solid #777;
+}
+
+.theme-preview div:first-child {
+    flex: 1.5;
+    border-radius: 5px;
+}
+
+.theme-preview div:last-child {
+    flex: 1;
+    border-radius: 5px;
+}
+
+.light-preview {
+    background: #e5e5ea;
+}
+
+.light-preview div {
+    background: #ffffff;
+}
+
+.dark-preview {
+    background: #08090b;
+}
+
+.dark-preview div {
+    background: #38383a;
+}
+
+.auto-preview {
+    background: linear-gradient(
+        90deg,
+        #e5e5ea 50%,
+        #08090b 50%
+    );
+}
+
+.auto-preview div:first-child {
+    background: #ffffff;
+}
+
+.auto-preview div:last-child {
+    background: #38383a;
+}
+
+.settings-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    padding: 16px;
+    border-bottom: 1px solid rgba(128,128,128,0.15);
+    font-size: 14px;
+}
+
+.settings-row strong {
+    color: var(--secondary);
+    font-weight: 500;
+    text-align: right;
+}
+
+#active-theme {
+    color: #0a84ff;
+}
+
+@media (orientation: landscape)
+       and (max-height: 450px) {
+
+    .settings-container {
+        padding: 14px;
+    }
+
+    .settings-container h1 {
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .theme-preview {
+        height: 65px;
+    }
+
+    .theme-option {
+        padding: 8px;
+        gap: 5px;
+    }
+
+    .settings-row {
+        padding: 12px;
+    }
+}
+
+@media (orientation: portrait) {
+
+    .settings-container {
+        padding: 14px;
+    }
+
+    .theme-options {
+        gap: 6px;
+    }
+
+    .theme-option {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .theme-preview {
+        height: 55px;
+    }
+}
+
+/* ========================================
+   DRIVEPROJECT - PHONE SYSTEM
+======================================== */
+
+.phone-container {
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    background: var(--sidebar);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.phone-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.phone-header h1 {
+    font-size: 26px;
+}
+
+#add-contact {
+    background: #30d158;
+    color: #101010;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    min-height: 44px;
+}
+
+.phone-tabs {
+    display: flex;
+    gap: 8px;
+    background: var(--card);
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+.phone-tab {
+    flex: 1;
+    padding: 12px;
+    min-height: 44px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+.phone-tab.selected {
+    background: #0a84ff;
+    color: white;
+}
+
+#contacts-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: var(--card);
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.contact-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.contact-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-details h3 {
+    font-size: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.contact-details p {
+    font-size: 11px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.contact-call {
+    display: grid;
+    place-items: center;
+    background: #30d158;
+    color: #101010;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.contact-call svg {
+    width: 22px;
+    height: 22px;
+}
+
+.contact-edit {
+    color: var(--secondary);
+    background: transparent;
+    font-size: 22px;
+    width: 44px;
+    height: 44px;
+}
+
+.empty-contacts {
+    grid-column: 1 / -1;
+    padding: 35px 15px;
+    text-align: center;
+    color: var(--secondary);
+}
+
+#contacts-view[hidden],
+#keypad-view[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   TELEFON TUS TAKIMI
+======================================== */
+
+#keypad-view {
+    max-width: 340px;
+    margin: auto;
+}
+
+#dial-number {
+    min-height: 42px;
+    font-size: 28px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.keypad-grid button {
+    background: var(--card);
+    color: var(--text);
+    border-radius: 15px;
+    height: 55px;
+    font-size: 25px;
+}
+
+#dial-call {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: #30d158;
+    color: #101010;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    min-height: 44px;
+}
+
+#dial-call:disabled {
+    opacity: 0.4;
+}
+
+
+/* ========================================
+   IPHONE EKRAN OPTIMIZASYONU
+======================================== */
+
+@media (orientation: landscape)
+       and (max-height: 450px) {
+
+    .phone-container {
+        padding: 12px;
+    }
+
+    .phone-header {
+        margin-bottom: 8px;
+    }
+
+    .phone-header h1 {
+        font-size: 22px;
+    }
+
+    .phone-tabs {
+        margin-bottom: 10px;
+    }
+
+    .contact-card {
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .contact-avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 17px;
+    }
+
+    .contact-details h3 {
+        font-size: 14px;
+    }
+
+    .keypad-grid {
+        gap: 6px;
+    }
+
+    .keypad-grid button {
+        height: 44px;
+        font-size: 20px;
+    }
+}
+
+@media (orientation: portrait) {
+
+    #contacts-list {
+        grid-template-columns: 1fr;
+    }
+
+    .phone-container {
+        padding: 14px;
+    }
+}

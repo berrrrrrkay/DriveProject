@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="theme-color" content="#08090b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <meta name="mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-title" content="Drive">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent">
+
+<link rel="manifest" href="manifest.json">
+
+<link rel="icon"
+      type="image/png"
+      href="icons/app-icon-192.png">
+
+<link rel="apple-touch-icon"
+      href="icons/app-icon-180.png">
+
+    <title>DriveProject</title>
+
+    <link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="themes/carplay.css">
+    <link rel="stylesheet" href="themes/light.css">
+</head>
+<body>
+
+    <div class="carplay">
+
+        <aside class="sidebar">
+
+            <div id="clock">00:00</div>
+
+            <div class="connection">● Bluetooth</div>
+
+            <div class="sidebar-apps">
+
+                <button class="app-button maps"
+                        data-screen="dashboard">🗺️</button>
+
+                <button class="app-button spotify"
+                        data-screen="music">🎵</button>
+
+                <button class="app-button phone"
+                        data-screen="phone">📞</button>
+
+            </div>
+
+            <button class="menu-button"
+                    data-screen="menu">▦</button>
+
+        </aside>
+
+        <main class="main-content">
+
+            <section id="dashboard" class="screen active">
+
+                <div class="map-card">
+<div class="navigation-search">
+
+    <input
+        type="text"
+        id="destination-input"
+        placeholder="Nereye gidelim?"
+        autocomplete="off"
+    >
+
+    <button id="search-destination">Ara</button>
+
+</div>
+
+<div id="search-results" hidden></div>
+<div id="guidance-panel" hidden>
+
+    <div id="maneuver-icon">↑</div>
+
+    <div class="guidance-details">
+
+        <strong id="maneuver-distance">--</strong>
+
+        <h3 id="maneuver-instruction">Rota hazırlanıyor</h3>
+
+        <p id="maneuver-street"></p>
+
+    </div>
+
+</div>
+                    <div id="map"></div>
+                    <div id="route-info" hidden>
+
+    <div class="route-stat">
+        <strong id="route-duration">--</strong>
+        <span>Dakika</span>
+    </div>
+
+    <div class="route-stat">
+        <strong id="route-distance">--</strong>
+        <span>Kilometre</span>
+    </div>
+
+    <div class="route-stat">
+        <strong id="arrival-time">--</strong>
+        <span>Varış</span>
+    </div>
+
+    <button id="cancel-route">✕</button>
+
+</div>
+
+<div class="map-actions">
+
+    <button id="locate-button">
+        ◎ Konumum
+    </button>
+
+    <span id="gps-status">
+        GPS bekleniyor
+    </span>
+
+</div>
+                    <a class="navigation-button"
+                       href="https://maps.google.com">
+                        Google Maps'i Aç
+                    </a>
+
+                </div>
+
+                <div class="right-panel">
+
+                    <div class="music-card">
+
+                        <div class="card-label">SPOTIFY</div>
+
+                        <div class="album-cover" id="album-cover">♫</div>
+
+<h3 id="track-name">Müzik çalmıyor</h3>
+
+<p id="artist-name"></p>
+                        <p id="spotify-status">Spotify bağlantısı bekleniyor</p>
+
+<button id="spotify-login">
+    Spotify'a Bağlan
+</button>
+
+                        <div class="spotify-progress">
+
+    <div class="progress-track">
+        <div id="progress-fill"></div>
+    </div>
+
+    <div class="progress-times">
+        <span id="current-time">0:00</span>
+        <span id="total-time">0:00</span>
+    </div>
+
+</div>
+
+<div class="music-controls">
+    <button id="previous-track" disabled>⏮</button>
+    <button id="play-pause" disabled>▶</button>
+    <button id="next-track" disabled>⏭</button>
+</div>
+
+                    </div>
+
+                    <div class="speed-card">
+                        <span>ANLIK HIZ</span>
+                        <h1 id="speed">--</h1>
+                        <p>km/sa</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section id="menu" class="screen">
+
+                <div class="app-grid">
+
+                    <button data-screen="favorites">
+    <span>★</span>Favoriler
+</button>
+
+                    <button data-screen="dashboard">
+                        <span>🗺️</span>Haritalar
+                    </button>
+
+                    <button data-screen="music">
+                        <span>🎵</span>Spotify
+                    </button>
+
+                    <button data-screen="phone">
+                        <span>📞</span>Telefon
+                    </button>
+
+                    <button data-screen="settings">
+                        <span>⚙️</span>Ayarlar
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section id="music" class="screen">
+                <div class="center-content">
+                    <h1>Spotify</h1>
+                    <p>Spotify entegrasyonu yakında</p>
+                    <a href="https://open.spotify.com/">
+                        Spotify'ı Aç
+                    </a>
+                </div>
+            </section>
+
+            
+<section id="phone" class="screen">
+
+    <div class="phone-container">
+
+        <div class="phone-header">
+
+            <h1>Telefon</h1>
+
+            <button id="add-contact">
+                + Kişi ekle
+            </button>
+
+        </div>
+
+        <div class="phone-tabs">
+
+            <button id="contacts-tab"
+                    class="phone-tab selected">
+                Favoriler
+            </button>
+
+            <button id="keypad-tab"
+                    class="phone-tab">
+                Tuş takımı
+            </button>
+
+        </div>
+
+        <div id="contacts-view">
+
+            <div id="contacts-list"></div>
+
+        </div>
+
+        <div id="keypad-view" hidden>
+
+            <div id="dial-number"></div>
+
+            <div class="keypad-grid">
+
+                <button data-number="1">1</button>
+                <button data-number="2">2</button>
+                <button data-number="3">3</button>
+                <button data-number="4">4</button>
+                <button data-number="5">5</button>
+                <button data-number="6">6</button>
+                <button data-number="7">7</button>
+                <button data-number="8">8</button>
+                <button data-number="9">9</button>
+                <button data-number="+">+</button>
+                <button data-number="0">0</button>
+                <button id="delete-number">⌫</button>
+
+            </div>
+
+            <button id="dial-call">
+                Ara
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section id="favorites" class="screen">
+
+    <div class="favorites-container">
+
+        <h1>Favoriler</h1>
+
+        <div class="favorites-grid">
+
+            <div class="favorite-card">
+
+                <div class="favorite-icon home-icon">⌂</div>
+
+                <h3>Ev</h3>
+
+                <p id="home-address">Adres kaydedilmedi</p>
+
+                <button id="go-home">
+                    Eve git
+                </button>
+
+                <button id="save-home" class="edit-favorite">
+                    Adresi düzenle
+                </button>
+
+            </div>
+
+            <div class="favorite-card">
+
+                <div class="favorite-icon work-icon">▣</div>
+
+                <h3>İş</h3>
+
+                <p id="work-address">Adres kaydedilmedi</p>
+
+                <button id="go-work">
+                    İşe git
+                </button>
+
+                <button id="save-work" class="edit-favorite">
+                    Adresi düzenle
+                </button>
+
+            </div>
+
+            <button class="favorite-card quick-search"
+                    data-query="Benzin istasyonu">
+
+                <div class="favorite-icon fuel-icon">⛽</div>
+
+                <h3>Benzinlik</h3>
+
+                <p>Yakındakileri bul</p>
+
+            </button>
+
+            <button class="favorite-card quick-search"
+                    data-query="Otopark">
+
+                <div class="favorite-icon parking-icon">P</div>
+
+                <h3>Otopark</h3>
+
+                <p>Yakındakileri bul</p>
+
+            </button>
+
+            <button class="favorite-card quick-search"
+                    data-query="Restoran">
+
+                <div class="favorite-icon food-icon">🍴</div>
+
+                <h3>Restoran</h3>
+
+                <p>Yakındakileri bul</p>
+
+            </button>
+
+            <button class="favorite-card quick-search"
+                    data-query="Market">
+
+                <div class="favorite-icon market-icon">▤</div>
+
+                <h3>Market</h3>
+
+                <p>Yakındakileri bul</p>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+            
+<section id="settings" class="screen">
+
+    <div class="settings-container">
+
+        <h1>Ayarlar</h1>
+
+        <div class="settings-title">GÖRÜNÜM</div>
+
+        <div class="theme-options">
+
+            <button class="theme-option" data-theme="light">
+
+                <div class="theme-preview light-preview">
+                    <div></div>
+                    <div></div>
+                </div>
+
+                <strong>Gündüz</strong>
+                <small>Açık görünüm</small>
+
+            </button>
+
+            <button class="theme-option" data-theme="dark">
+
+                <div class="theme-preview dark-preview">
+                    <div></div>
+                    <div></div>
+                </div>
+
+                <strong>Gece</strong>
+                <small>Koyu görünüm</small>
+
+            </button>
+
+            <button class="theme-option" data-theme="auto">
+
+                <div class="theme-preview auto-preview">
+                    <div></div>
+                    <div></div>
+                </div>
+
+                <strong>Otomatik</strong>
+                <small>Saate göre</small>
+
+            </button>
+
+        </div>
+
+        <div class="settings-row">
+
+            <span>Aktif görünüm</span>
+
+            <strong id="active-theme">--</strong>
+
+        </div>
+
+        <div class="settings-title">UYGULAMA HAKKINDA</div>
+
+        <div class="settings-row">
+            <span>Uygulama</span>
+            <strong>DriveProject</strong>
+        </div>
+
+        <div class="settings-row">
+            <span>Sürüm</span>
+            <strong>1.0 Beta</strong>
+        </div>
+
+        <div class="settings-row">
+            <span>Müzik sistemi</span>
+            <strong>Spotify</strong>
+        </div>
+
+        <div class="settings-row">
+            <span>Harita sistemi</span>
+            <strong>OpenStreetMap</strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+        </main>
+
+    </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+<script src="spotify.js"></script>
+<script src="icons/icons.js"></script>
+<script src="navigation.js"></script>
+<script src="guidance.js"></script>
+<script src="favorites.js"></script>
+<script src="settings.js"></script>
+<script src="phone.js"></script>
+
+<script>
+
+    if ("serviceWorker" in navigator) {
+
+        window.addEventListener("load", () => {
+
+            navigator.serviceWorker
+                .register("./sw.js")
+                .then(() => {
+
+                    console.log(
+                        "PWA sistemi başarıyla başlatıldı!"
+                    );
+
+                })
+                .catch(error => {
+
+                    console.error(
+                        "PWA hatası:",
+                        error
+                    );
+
+                });
+
+        });
+
+    }
+
+</script>
+</body>
+</html>

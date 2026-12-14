@@ -1,0 +1,173 @@
+
+/* ========================================
+   DRIVEPROJECT - LIGHT THEME
+======================================== */
+
+html[data-appearance="light"] {
+    --background: #e5e5ea;
+    --card: #ffffff;
+    --sidebar: #f2f2f7;
+    --text: #171719;
+    --secondary: #636366;
+    --blue: #007aff;
+    --green: #16883e;
+
+    color-scheme: light;
+}
+
+html[data-appearance="light"] body {
+    background: var(--background);
+    color: var(--text);
+}
+
+html[data-appearance="light"] .sidebar {
+    background: #f2f2f7;
+    border-color: rgba(0,0,0,0.06);
+    box-shadow: none;
+}
+
+html[data-appearance="light"] .menu-button {
+    color: #202024;
+}
+
+html[data-appearance="light"] .map-card {
+    background: #ffffff;
+}
+
+/* HARITAYI NORMAL RENKLERE DONDUR */
+
+html[data-appearance="light"] .leaflet-tile-pane {
+    filter: none;
+}
+
+html[data-appearance="light"] .leaflet-control-zoom a {
+    background: #ffffff !important;
+    color: #171719 !important;
+    border-color: #dddddd !important;
+}
+
+/* SPOTIFY VE HIZ PANELI */
+
+html[data-appearance="light"] .music-card,
+html[data-appearance="light"] .speed-card {
+    background: #ffffff;
+    border-color: rgba(0,0,0,0.06);
+}
+
+html[data-appearance="light"] .card-label {
+    color: #16883e;
+}
+
+html[data-appearance="light"] #artist-name {
+    color: #636366;
+}
+
+html[data-appearance="light"] .progress-track {
+    background: #d1d1d6;
+}
+
+html[data-appearance="light"] #progress-fill {
+    background: #171719;
+}
+
+html[data-appearance="light"] #play-pause {
+    background: #171719;
+    color: #ffffff;
+}
+
+html[data-appearance="light"] .album-cover {
+    background-color: #dddddf;
+}
+
+/* NAVIGASYON */
+
+html[data-appearance="light"] #destination-input {
+    background: #f2f2f7;
+    color: #171719;
+    border-color: #d1d1d6;
+}
+
+html[data-appearance="light"] #locate-button {
+    background: #e5e5ea;
+    color: #171719;
+}
+
+html[data-appearance="light"] #route-info {
+    background: #f2f2f7;
+}
+
+html[data-appearance="light"] .route-stat:first-child strong {
+    color: #16883e;
+}
+
+html[data-appearance="light"] #search-results {
+    background: #ffffff;
+    color: #171719;
+    border-color: #d1d1d6;
+}
+
+html[data-appearance="light"] .search-result {
+    color: #171719;
+    border-color: #e5e5ea;
+}
+
+html[data-appearance="light"] .search-result:hover {
+    background: #f2f2f7;
+}
+
+html[data-appearance="light"] .result-details strong {
+    color: #171719;
+}
+
+html[data-appearance="light"] .result-details small {
+    color: #636366;
+}
+
+html[data-appearance="light"] #guidance-panel {
+    background: #168447;
+}
+
+html[data-appearance="light"] #guidance-panel.warning {
+    background: #8a591d;
+}
+
+html[data-appearance="light"] .navigation-button {
+    color: #ffffff;
+}
+
+/* FAVORILER */
+
+html[data-appearance="light"] .favorites-container {
+    background: #f2f2f7;
+}
+
+html[data-appearance="light"] .favorite-card {
+    background: #ffffff;
+    color: #171719;
+    border-color: rgba(0,0,0,0.06);
+}
+
+html[data-appearance="light"] .favorite-card .edit-favorite {
+    background: #e5e5ea;
+    color: #171719;
+}
+
+/* DURUM YAZILARI */
+
+html[data-appearance="light"] #gps-status,
+html[data-appearance="light"] #spotify-status {
+    filter: brightness(0.65);
+}
+/* GUNDUZ MODU - AYARLAR IKONU */
+
+html[data-appearance="light"]
+.app-grid button[data-screen="settings"] span {
+    background: #636366;
+    color: #ffffff;
+}
+
+html[data-appearance="light"]
+.app-grid button[data-screen="settings"] svg {
+    color: #ffffff;
+    stroke: currentColor;
+}
